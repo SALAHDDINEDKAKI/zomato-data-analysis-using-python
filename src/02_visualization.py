@@ -22,26 +22,25 @@ sns.set_theme(style='darkgrid', rc={
 })
 
 
-# ---------- helpers: code that every chart shares ----------
+# parameters for similar bars to avoid
 def add_bar_labels(ax):
-    """Write the number on top of every bar."""
     for container in ax.containers:
         if isinstance(container, BarContainer):
             ax.bar_label(container, padding=3)
 
 
 def save_plot(ax, title, xlabel, ylabel, filename):
-    """Add the titles, save the chart and close it."""
+
     ax.set_title(title, fontsize=16, fontweight='bold')
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     plt.tight_layout()
     plt.savefig(IMAGES_DIR / filename, dpi=150)
     plt.close()
-    print(f'Saved: {filename}')
+    print(f'{filename} - successfully saved')
 
 
-# ---------- charts: one function per question ----------
+# one function per question
 # What kind of restaurants make up our platform?
 def plot_restaurant_type(df):
     plt.figure(figsize=(10, 6))
